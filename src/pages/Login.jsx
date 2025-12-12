@@ -20,7 +20,7 @@ import { navigate } from "../Link";
 export const Login = () => {
   const [error, setError] = useState("");
 
-  const { login,actualizarLogin,valido } = useContext(LoginContext);
+  const { login,valido,validarLogin } = useContext(LoginContext);
 
   const [ver, setVer] = useState("password");
   function verClave(event) {
@@ -62,16 +62,10 @@ export const Login = () => {
             return errors;
           }}
           onSubmit={(values, { setSubmitting }) => {
-            if (login.email == values.email && login.pass == values.password) {
-              
-             
-              actualizarLogin(true)
-          
-              navigate('/carrito')
-             
-
+            
+            if (validarLogin(values.email,values.password)) {
+            navigate('/carrito')
             } else {
-         
               setError("Credenciales invalidas");
             }
 

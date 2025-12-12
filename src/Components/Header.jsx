@@ -7,10 +7,10 @@ import portada from "/img/portada.jpg";
 import { Link, navigate } from "../Link";
 
 export const Header = () => {
-  const { login,actualizarLogin,valido } = useContext(LoginContext);
+  const { login,valido,cerrarSeccion } = useContext(LoginContext);
 
-const cerrarSeccion=()=>{
-  actualizarLogin(false)
+const logout=()=>{
+  cerrarSeccion();
   navigate('/')
  
 }
@@ -52,7 +52,7 @@ const cerrarSeccion=()=>{
             colorScheme="teal" 
             variant={'solid'}
             textShadow={'2px 2px black'}
-            onClick={cerrarSeccion}
+            onClick={logout}
             m='5px'
             >
             LOGOUT'
