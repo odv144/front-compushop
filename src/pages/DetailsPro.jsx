@@ -16,7 +16,7 @@ import { CarritoContext } from "../context/CarritoContext";
 import { Link } from "../Link";
 
 export const DetailsPro = ({routeParams}) => {
-  const productos = useContext(ProductosContext);
+  const {productos} = useContext(ProductosContext);
   const { productoExistente, listaCompras } = useContext(CarritoContext);
   // console.log(parseInt(routeParams.id));
   const  id  = parseInt(routeParams.id);

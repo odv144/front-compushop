@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { LoginContext } from "./LoginContext";
 
-const api = "http://localhost:3000/auth/login";
+//const api = "http://localhost:3000/auth/login";
+const api = "https://back-compushop.vercel.app/auth/login";
 const initValues = {
   user: "Omar Dario",
   email: "omar.virili@gmail.com",

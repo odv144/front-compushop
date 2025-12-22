@@ -15,6 +15,20 @@ export function ProductosProvider({ children }) {
     setProductos(data);
   };
   
+  const createProducto = async (pro) => {
+    console.log(`Body:${JSON.stringify(pro)}`);
+    const response = await fetch(`${api}/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("token")}`
+      },
+      body: JSON.stringify(pro),
+    });
+    const newProducto = await response.json();
+    console.log("Nuevo Producto Creado:", newProducto);
+    setProductos([...productos, newProducto]);
+  };
 
   const [filters, setFilters] = useState({
     category: "electronics",
@@ -37,7 +51,7 @@ export function ProductosProvider({ children }) {
   // }
 
   return (
-    <ProductosContext.Provider value={productos}>
+    <ProductosContext.Provider value={{productos, createProducto}}>
       {children}
     </ProductosContext.Provider>
   );

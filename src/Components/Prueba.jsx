@@ -2,7 +2,7 @@ import { useContext } from "react"
 import { ProductosContext } from "../context/ProductosContext"
 
 export const Prueba = () => {
-    const productos = useContext(ProductosContext)
+    const {productos} = useContext(ProductosContext)
     
   return (
     <div>

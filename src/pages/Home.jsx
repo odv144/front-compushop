@@ -5,7 +5,7 @@ import { ProductosContext } from "../context/ProductosContext";
 import { CarritoContext } from "../context/CarritoContext";
 
 export const Home = () => {
-  const productos = useContext(ProductosContext);
+  const {productos} = useContext(ProductosContext);
 
 
   

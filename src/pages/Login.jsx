@@ -61,15 +61,18 @@ export const Login = () => {
             }
             return errors;
           }}
-          onSubmit={(values, { setSubmitting }) => {
+          onSubmit={async (values, { setSubmitting }) => {
             
-            if (validarLogin(values.email,values.password)) {
-            navigate('/carrito')
+            const success = await validarLogin(values.email, values.password);
+            if (success) {
+              const redirectTo = sessionStorage.getItem('redirectAfterLogin') || '/';
+              navigate(redirectTo);
+              sessionStorage.removeItem('redirectAfterLogin');
             } else {
               setError("Credenciales invalidas");
             }
 
-            setSubmitting(true);
+            setSubmitting(false);
 
           }}
         >

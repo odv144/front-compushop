@@ -37,7 +37,7 @@ export const CardMain = ({
             data={
               <Image
                 src={producto.image}
-                alt="Green double couch with wooden legs"
+                alt="Sin Imagen"
                 borderRadius="lg"
                 maxH={"375px"}
               />

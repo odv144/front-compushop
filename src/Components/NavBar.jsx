@@ -26,6 +26,7 @@ export const NavBar = () => {
         
         <NavBarLink href={"/"} data={"Home"} />
         <NavBarLink href={"/carrito"} data={"Carrito"} />
+        <NavBarLink href={"/productos/cargar"} data={"Cargar Producto"} />
         <NavBarLink href={"/contacto"} data={"Contact"} />
       </Box>
       <Box display={"flex"} justifyContent={"right"}>

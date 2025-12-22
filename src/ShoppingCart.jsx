@@ -13,6 +13,7 @@ import { Login } from "./pages/Login";
 import { Router } from "./Route";
 import { Error404 } from "./pages/Error404";
 import DatoCliente from "./pages/DatoCliente";
+import CargarProducto from "./pages/CargarProducto";
 
 
 // const LazyCompraConfirmada = lazy(()=> import('./pages/CompraConfirmada.jsx'))
@@ -53,6 +54,10 @@ const appRoutes = [
   {
     path: "/detalle/:id",
     element: DetailsPro ,
+  },
+  {
+    path:"/productos/cargar",
+    element: CargarProducto,
   },
 ]
 

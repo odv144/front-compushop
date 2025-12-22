@@ -17,7 +17,7 @@ export const Footer = () => {
         textShadow={"2px 2px red"}
        
         >
-        Copyright © 2023 Trabajo Práctico del curso de Alkemy de React. 
+        Copyright © 2025 Omar Dario Virili Development Full Stack. 
         </Text>
        
      
