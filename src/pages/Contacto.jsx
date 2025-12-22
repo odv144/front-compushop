@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import {
@@ -10,8 +9,6 @@ import {
   FormLabel,
   Image,
   Input,
-  InputGroup,
-  InputRightElement,
   Modal,
   ModalBody,
   ModalCloseButton,
@@ -24,8 +21,7 @@ import {
   useDisclosure,
 } from "@chakra-ui/react";
 import imgFormulario from "/img/formulario3.jpg?url";
-import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const schemaVal = Yup.object().shape({
   nombre: Yup.string()
@@ -49,7 +45,6 @@ const schemaVal = Yup.object().shape({
 });
 
 const Contacto = () => {
-  const navigator=useNavigate()
   const initial = {
     nombre: "Omar Dario",
     apellido: "virli",
@@ -61,9 +56,9 @@ const Contacto = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
-  const enviarDatos = (values, { resetForm }) => {
+  const enviarDatos = (values) => {
     console.log(values);
-    e.prevenDefault()
+    // event.preventDefault()
     // navigator('/envio')
     // onOpen();
     // onClose(resetForm((values = { initial })));
@@ -75,7 +70,7 @@ const Contacto = () => {
       validationSchema={schemaVal}
       onSubmit={enviarDatos}
     >
-      {({ errors, touched, values }) => (
+      {({ values }) => (
         <Flex
           justify="space-around"
           flexDirection={{ base: "column", sm: "column", md: "row" }}

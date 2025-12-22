@@ -1,4 +1,5 @@
-import { Avatar, AvatarBadge, Badge, Text } from "@chakra-ui/react";
+import PropTypes from 'prop-types';
+import { Avatar, AvatarBadge, Text } from "@chakra-ui/react";
 import imagenCarrito from '/img/carrito.png'
 export const BadgeCarrito = ({value}) => {
   return (
@@ -8,5 +9,9 @@ export const BadgeCarrito = ({value}) => {
     </AvatarBadge>
   </Avatar>
   );
+};
+
+BadgeCarrito.propTypes = {
+  value: PropTypes.number.isRequired,
 };
 

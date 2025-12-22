@@ -1,12 +1,13 @@
-import { Box, Button, Image, Table, TableCaption, Tbody, Td, Text, Th, Thead, Tr } from "@chakra-ui/react"
+import { Box, Button, Table, TableCaption, Tbody, Td, Text, Th, Thead, Tr } from "@chakra-ui/react"
 import compra from '/img/compraExitosa.jpg'
-import { useContext, useEffect, useState } from "react"
-import { CarritoContext } from "../context/CarritoContext"
-import { Link, navigate } from "../Link"
+import { useNavigate } from "react-router-dom"
+import useCarritoStore from "../stores/carritoStore"
 
 export const CompraConfirmada = () => {
-  
-    const {listaCompras,vaciarCarrito,cliente}=useContext(CarritoContext)
+  const navigate = useNavigate();
+    const listaCompras = useCarritoStore(state => state.listaCompras);
+    const vaciarCarrito = useCarritoStore(state => state.vaciarCarrito);
+    const cliente = useCarritoStore(state => state.cliente);
     const limpiarCart=()=>{
       vaciarCarrito()
       navigate('/')
@@ -40,7 +41,7 @@ export const CompraConfirmada = () => {
             </Thead>
             <Tbody>
 
-            {listaCompras.map(pro=><Tr><Td>{pro.title}</Td> <Td>{pro.unidades}</Td></Tr>)}
+            {listaCompras.map(pro=><Tr key={pro.id}><Td>{pro.title}</Td> <Td>{pro.unidades}</Td></Tr>)}
             </Tbody>
         </Table>
         <Text

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import {
   Box,
   Button,
@@ -9,15 +10,13 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { useContext, useState } from "react";
-import { ProductosContext } from "../context/ProductosContext";
-import { NavLink, useParams } from "react-router-dom";
-import { CarritoContext } from "../context/CarritoContext";
-import { Link } from "../Link";
+import useProductosStore from "../stores/productosStore";
+import { NavLink } from "react-router-dom";
+import useCarritoStore from "../stores/carritoStore";
 
 export const DetailsPro = ({routeParams}) => {
-  const {productos} = useContext(ProductosContext);
-  const { productoExistente, listaCompras } = useContext(CarritoContext);
+  const productos = useProductosStore(state => state.productos);
+  const { productoExistente, listaCompras } = useCarritoStore();
   // console.log(parseInt(routeParams.id));
   const  id  = parseInt(routeParams.id);
 
@@ -104,11 +103,17 @@ export const DetailsPro = ({routeParams}) => {
             )}
           </Button>
           <Button m="10px" variant="solid" colorScheme="green">
-            <Link to={"/carrito"} data='Ver Carrito'/>
-             
+            <NavLink to={"/carrito"}>Ver Carrito</NavLink>
+
           </Button>
         </CardFooter>
       </Stack>
     </Card>
   );
+};
+
+DetailsPro.propTypes = {
+  routeParams: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+  }).isRequired,
 };

@@ -1,4 +1,4 @@
-import { Avatar, AvatarBadge, Badge, Box, Circle, Text } from "@chakra-ui/react";
+import { Avatar, AvatarBadge, Text } from "@chakra-ui/react";
 
 export const CartBadge = () => {
   return (

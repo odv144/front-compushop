@@ -1,39 +1,14 @@
-import React, { useContext, useEffect, useState } from "react";
-import { Formik, Form, Field } from "formik";
-import * as Yup from "yup";
-import {
-  Box,
-  Button,
-  Flex,
-  FormControl,
-  FormErrorMessage,
-  FormLabel,
-  Image,
-  Input,
-  InputGroup,
-  InputRightElement,
-  Modal,
-  ModalBody,
-  ModalCloseButton,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  ModalOverlay,
-  Text,
-  Textarea,
-  useDisclosure,
-} from "@chakra-ui/react";
+import { useEffect } from "react";
+import { Box } from "@chakra-ui/react";
 import imgFormulario from "/img/cargarProductos.jpg?url";
-import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
-import { NavLink, useNavigate } from "react-router-dom";
 import { Login } from "./Login";
-import { LoginContext } from "../context/LoginContext";
 import { FormGral } from "../Components/FormGral";
-import { ProductosContext } from "../context/ProductosContext";
+import useLoginStore from "../stores/loginStore";
+import useProductosStore from "../stores/productosStore";
 
 const CargarProducto = () => {
-  const {createProducto} = useContext(ProductosContext);
-  const { login, valido } = useContext(LoginContext);
+  const createProducto = useProductosStore(state => state.createProducto);
+  const valido = useLoginStore(state => state.valido);
 
   useEffect(() => {
     if (!valido) {
@@ -50,7 +25,7 @@ const CargarProducto = () => {
     image: "",
   };
 
-  const enviarDatos = (values, actions) => {
+  const enviarDatos = (values) => {
     console.log("Valores antes de enviar", values);
     createProducto(values);
     // Aquí puedes procesar el envío, por ejemplo, enviar a una API

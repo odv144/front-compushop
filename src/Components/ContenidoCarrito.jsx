@@ -9,8 +9,7 @@ import {
   Thead,
   Tr,
 } from "@chakra-ui/table";
-import { useContext, useState } from "react";
-import { CarritoContext } from "../context/CarritoContext";
+import useCarritoStore from "../stores/carritoStore";
 import {
   Box,
   Button,
@@ -22,17 +21,15 @@ import {
 } from "@chakra-ui/react";
 import { AddIcon, MinusIcon } from "@chakra-ui/icons";
 import { NavLink } from "react-router-dom";
-import { Link } from "../Link";
 
 export const ContenidoCarrito = () => {
   const {
-    canPro,
     listaCompras,
     aumentarCantidad,
     disminuirCantidad,
     eliminarCompra,
     vaciarCarrito,
-  } = useContext(CarritoContext);
+  } = useCarritoStore();
   // const [guardar,setGuardar]=useState(
   //   window.localStorage.getItem('producto')
   // )
@@ -216,7 +213,7 @@ export const ContenidoCarrito = () => {
         {listaCompras.length > 0 && (
           <Button colorScheme="teal" variant="outline" m="10px">
             {/* <Link to={"/confirmado"} data={"Confirmar Compra"} /> */}
-            <Link to={"/datocliente"} data={"Confirmar Compra"} />
+            <NavLink to={"/datocliente"}>Confirmar Compra</NavLink>
           </Button>
         )}
       </Flex>

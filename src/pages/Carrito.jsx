@@ -1,13 +1,13 @@
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { Box } from "@chakra-ui/react";
-import { LoginContext } from "../context/LoginContext";
+import useLoginStore from "../stores/loginStore";
 import { Login } from "./Login";
 import { ContenidoCarrito } from "../Components/ContenidoCarrito";
 
 
 
 export const Carrito = () => {
-  const { login,valido } = useContext(LoginContext);
+  const valido = useLoginStore(state => state.valido);
 
   useEffect(() => {
     if (!valido) {

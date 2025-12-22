@@ -1,13 +1,15 @@
 import { Box, Button, Flex, Text } from "@chakra-ui/react";
-import { useContext, useEffect, useState } from "react";
-import { LoginContext } from "../context/LoginContext";
+import { NavLink, useNavigate } from "react-router-dom";
+import useLoginStore from "../stores/loginStore";
 
 import { Image } from "@chakra-ui/react";
 import portada from "/img/portada.jpg";
-import { Link, navigate } from "../Link";
 
 export const Header = () => {
-  const { login,valido,cerrarSeccion } = useContext(LoginContext);
+  const navigate = useNavigate();
+  const login = useLoginStore(state => state.login);
+  const valido = useLoginStore(state => state.valido);
+  const cerrarSeccion = useLoginStore(state => state.cerrarSeccion);
 
 const logout=()=>{
   cerrarSeccion();
@@ -55,20 +57,19 @@ const logout=()=>{
             onClick={logout}
             m='5px'
             >
-            LOGOUT'
+            LOGOUT&apos;
           
             </Button>
           </Text>
           : 
           <Button colorScheme="red" variant={"outline"}>
-            <Link
+            <NavLink
               to={"/login"}
-              data={
-                <Text color="red" fontSize={"1.5em"}>
-                  Login
-                </Text>
-              }
-            />
+            >
+              <Text color="red" fontSize={"1.5em"}>
+                Login
+              </Text>
+            </NavLink>
           </Button> 
         }
       </Flex>

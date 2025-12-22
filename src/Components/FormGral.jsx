@@ -1,32 +1,15 @@
+import PropTypes from 'prop-types';
 import {
   Box,
   Button,
   Flex,
   FormControl,
-  FormErrorMessage,
   FormLabel,
   Image,
-  Input,
-  InputGroup,
-  InputRightElement,
-  Modal,
-  ModalBody,
-  ModalCloseButton,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  ModalOverlay,
-  Text,
   Textarea,
-  useDisclosure,
 } from "@chakra-ui/react";
 import { Formik, Form, Field } from "formik";
-import { useEffect } from "react";
-
-import { schemaVal } from "../assets/utilities.js";
-import { NavLink } from "react-router-dom";
 import { FormCampos } from "./FormCampos";
-import { PopMensaje } from "./PopMensaje";
 
 export const FormGral = ({ initial, enviarDatos, imgFormulario }) => {
  // const { isOpen, onOpen, onClose } = useDisclosure();
@@ -46,7 +29,7 @@ export const FormGral = ({ initial, enviarDatos, imgFormulario }) => {
       //validationSchema={schemaVal}
       onSubmit={enviarDatos}
     >
-      {({ errors, touched, values }) => {
+      {() => {
         return (
           <Flex
             justify="space-around"
@@ -126,4 +109,10 @@ export const FormGral = ({ initial, enviarDatos, imgFormulario }) => {
       }}
     </Formik>
   );
+};
+
+FormGral.propTypes = {
+  initial: PropTypes.object.isRequired,
+  enviarDatos: PropTypes.func.isRequired,
+  imgFormulario: PropTypes.string,
 };

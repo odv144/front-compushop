@@ -1,4 +1,3 @@
-import React, { useContext, useState } from "react";
 import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import {
@@ -10,21 +9,11 @@ import {
   FormLabel,
   Image,
   Input,
-  InputGroup,
-  InputRightElement,
-  Modal,
-  ModalBody,
-  ModalCloseButton,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-  ModalOverlay,
   Text,
-  Textarea,
 } from "@chakra-ui/react";
 import imgFormulario from "/img/formulario3.jpg?url";
-import { Link, navigate } from "../Link";
-import { CarritoContext } from "../context/CarritoContext";
+import { useNavigate } from "react-router-dom";
+import useCarritoStore from "../stores/carritoStore";
 
 const schemaVal = Yup.object().shape({
   nombre: Yup.string()
@@ -47,7 +36,9 @@ const schemaVal = Yup.object().shape({
 });
 
 const DatoCliente = () => {
-  const {cliente,setCliente}=useContext(CarritoContext)
+  const navigate = useNavigate();
+  const cliente = useCarritoStore(state => state.cliente);
+  const setCliente = useCarritoStore(state => state.setCliente);
   const initial = {
     nombre: "Omar Dario",
     apellido: "virli",
@@ -61,13 +52,13 @@ const DatoCliente = () => {
     console.log(cliente);
     navigate('/confirmado')
   }
-  const enviarDatos = (values, { resetForm }) => {
-    console.log('mis valores'+values);
-    e.prevenDefault();
-    // navigator('/envio')
-    // onOpen();
-    // onClose(resetForm((values = { initial })));
-  };
+  // const enviarDatos = (values, { resetForm }) => {
+  //   console.log('mis valores'+values);
+  //   // event.preventDefault();
+  //   // navigator('/envio')
+  //   // onOpen();
+  //   // onClose(resetForm((values = { initial })));
+  // };
 
   return (
     <Formik
@@ -75,7 +66,7 @@ const DatoCliente = () => {
       validationSchema={schemaVal}
       onSubmit={confirmarCompra}
     >
-      {({ errors, touched, values }) => (
+      {({ values }) => (
         <Flex
           justify="space-around"
           flexDirection={{ base: "column", sm: "column", md: "row" }}

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import {
   Box,
   Button,
@@ -5,6 +6,7 @@ import {
   Card,
   CardBody,
   CardFooter,
+  CloseButton,
   Divider,
   Heading,
   Image,
@@ -12,17 +14,25 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { NavLink } from "react-router-dom";
-import { NavBarLink } from "./NavBarLink";
-import { useContext } from "react";
-import { CarritoContext } from "../context/CarritoContext";
-import { Link } from "../Link.jsx";
+import useLoginStore from "../stores/loginStore";
+import useProductosStore from "../stores/productosStore";
 import {BadgeCarrito} from './BadgeCarrito.jsx'
+
 export const CardMain = ({
   canPro,
   producto,
   hadleAgregar,
   hadleDisminuir,
 }) => {
+  const valido = useLoginStore(state => state.valido);
+  const deleteProducto = useProductosStore(state => state.deleteProducto);
+
+  const handleDelete = () => {
+    if (window.confirm("¿Estás seguro de que quieres eliminar este producto?")) {
+      deleteProducto(producto.id);
+    }
+  };
+
   return (
     <Card
       maxW="sm"
@@ -31,22 +41,34 @@ export const CardMain = ({
       border="2px solid #ededed"
     >
       <CardBody>
-        <Box h={"380px"}>
-          <Link
+        <Box position="relative" h={"380px"}>
+          <NavLink
             to={`/detalle/${producto.id}`}
-            data={
-              <Image
-                src={producto.image}
-                alt="Sin Imagen"
+          >
+            <Image
+              src={producto.image}
+              alt="Sin Imagen"
                 borderRadius="lg"
                 maxH={"375px"}
               />
-            }
-          />
+          </NavLink>
+          {valido && (
+            <CloseButton
+              position="absolute"
+              top="10px"
+              right="10px"
+              size="lg"
+              color="red.500"
+              bg="white"
+              borderRadius="full"
+              onClick={handleDelete}
+              _hover={{ bg: "red.100" }}
+            />
+          )}
         </Box>
         <Stack mt="6" spacing="3" h={"200px"}>
           <Heading size="md">
-            <Link to={`/detalle/${producto.id}`} data={producto.title} />
+            <NavLink to={`/detalle/${producto.id}`}>{producto.title}</NavLink>
           </Heading>
           <Text overflow={"hidden"} maxH="100px">
             {producto.description}
@@ -62,7 +84,7 @@ export const CardMain = ({
       <CardFooter>
         <ButtonGroup spacing="2">
           <Button variant="solid" colorScheme="blue">
-            <Link to={`/detalle/${producto.id}`} data={"Detalle"} />
+            <NavLink to={`/detalle/${producto.id}`}>Detalle</NavLink>
           </Button>
           <Button
             variant="ghost"
@@ -81,10 +103,23 @@ export const CardMain = ({
             </Button>
           )}
           <Box display={"flex"} justifyContent={"right"}>
-            <Link to={"/carrito"} data={<BadgeCarrito value={canPro} />} />
+            <NavLink to={"/carrito"}><BadgeCarrito value={canPro} /></NavLink>
           </Box>
         </ButtonGroup>
       </CardFooter>
     </Card>
   );
+};
+
+CardMain.propTypes = {
+  canPro: PropTypes.number.isRequired,
+  producto: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    image: PropTypes.string,
+    description: PropTypes.string,
+    price: PropTypes.number.isRequired,
+  }).isRequired,
+  hadleAgregar: PropTypes.func.isRequired,
+  hadleDisminuir: PropTypes.func.isRequired,
 };

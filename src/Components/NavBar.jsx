@@ -1,14 +1,12 @@
-import { Box, Button, Container } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react";
 
 import { BadgeCarrito } from "./BadgeCarrito";
-import { Outlet } from "react-router-dom";
 
 import { NavBarLink } from "./NavBarLink";
-import { useContext } from "react";
-import { CarritoContext } from "../context/CarritoContext";
-import {Link} from '../Link.jsx'
+import { NavLink } from "react-router-dom";
+import useCarritoStore from "../stores/carritoStore";
 export const NavBar = () => {
- const { canPro } = useContext(CarritoContext);
+ const canPro = useCarritoStore(state => state.canPro);
  
   
   return (
@@ -30,8 +28,9 @@ export const NavBar = () => {
         <NavBarLink href={"/contacto"} data={"Contact"} />
       </Box>
       <Box display={"flex"} justifyContent={"right"}>
-        <Link to={"/carrito"} data={
-          <BadgeCarrito value={canPro} />}/>
+        <NavLink to={"/carrito"}>
+          <BadgeCarrito value={canPro} />
+        </NavLink>
       </Box>
     </Box>
   );

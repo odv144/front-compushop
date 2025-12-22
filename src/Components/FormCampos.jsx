@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import {
   FormControl,
   FormErrorMessage,
@@ -23,4 +24,10 @@ export const FormCampos = ({label,placeholder,fieldName}) => {
       )}
     </Field>
   );
+};
+
+FormCampos.propTypes = {
+  label: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
+  fieldName: PropTypes.string.isRequired,
 };

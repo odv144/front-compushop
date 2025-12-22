@@ -1,35 +1,28 @@
 import { Box } from "@chakra-ui/react";
 import { CardMain } from "../Components/CardMain";
-import { useContext, useEffect } from "react";
-import { ProductosContext } from "../context/ProductosContext";
-import { CarritoContext } from "../context/CarritoContext";
+import useProductosStore from "../stores/productosStore";
+import useCarritoStore from "../stores/carritoStore";
 
 export const Home = () => {
-  const {productos} = useContext(ProductosContext);
+  const productos = useProductosStore(state => state.productos);
 
 
-  
+
   const {
     productoExistente,
-    listaCompras,
     buscarProducto,
     disminuirCantidad,
-    eliminarCompra,
-  } = useContext(CarritoContext);
+  } = useCarritoStore();
 
   const hadleAgregar = (compra) => {
     productoExistente(compra);
   };
-  const hadleQuitar = (id) => {
-    eliminarCompra(id);
+  const hadleDisminuir = (id) => {
+    disminuirCantidad(id);
   };
-
-   const hadleDisminuir=(id)=>{
-    disminuirCantidad(id)
-   }
-   const findBuscarProducto=(id)=>{
-    return(buscarProducto(id)?buscarProducto(id).unidades:0)
-   }
+  const findBuscarProducto = (id) => {
+    return (buscarProducto(id) ? buscarProducto(id).unidades : 0);
+  };
   return (
     <Box minH="80vh" pt={"20px"}>
     

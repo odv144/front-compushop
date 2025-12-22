@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import {
   Button,
   Modal,
@@ -8,10 +9,9 @@ import {
   ModalHeader,
   ModalOverlay,
   Text,
-  useDisclosure,
 } from "@chakra-ui/react";
 import { NavLink } from "react-router-dom";
-//pensado para reutilizar en msj de confirmacion 
+//pensado para reutilizar en msj de confirmacion
 export const PopMensaje = ({
   initial,
   values,
@@ -51,4 +51,13 @@ export const PopMensaje = ({
       </ModalContent>
     </Modal>
   );
+};
+
+PopMensaje.propTypes = {
+  initial: PropTypes.object.isRequired,
+  values: PropTypes.object.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  titulo: PropTypes.string,
+  txtBtn: PropTypes.string,
 };

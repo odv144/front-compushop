@@ -1,79 +1,42 @@
-// import { Outlet, RouterProvider, createBrowserRouter } from "react-router-dom";
-// import { Suspense, lazy } from "react";
- import { CompraConfirmada } from "./pages/CompraConfirmada";
-import { RtaMensaje } from "./pages/RtaMensaje";
+import { Routes, Route } from "react-router-dom";
+import { Suspense, lazy } from "react";
+const CompraConfirmada = lazy(() => import("./pages/CompraConfirmada"));
+const RtaMensaje = lazy(() => import("./pages/RtaMensaje"));
+// const Carrito = lazy(() => import("./pages/Carrito"));
 import { Carrito } from "./pages/Carrito";
+// const Home = lazy(() => import("./pages/Home"));
 import { Home } from "./pages/Home";
+const DetailsPro = lazy(() => import("./pages/DetailsPro"));
+const Contacto = lazy(() => import("./pages/Contacto"));
+const Login = lazy(() => import("./pages/Login"));
+const DatoCliente = lazy(() => import("./pages/DatoCliente"));
+const CargarProducto = lazy(() => import("./pages/CargarProducto"));
+const Error404 = lazy(() => import("./pages/Error404"));
+
 import { Header } from "./Components/Header";
 import { NavBar } from "./Components/NavBar";
 import { Footer } from "./Components/Footer";
-import { DetailsPro } from "./pages/DetailsPro";
-import Contacto from "./pages/Contacto";
-import { Login } from "./pages/Login";
-import { Router } from "./Route";
-import { Error404 } from "./pages/Error404";
-import DatoCliente from "./pages/DatoCliente";
-import CargarProducto from "./pages/CargarProducto";
-
-
-// const LazyCompraConfirmada = lazy(()=> import('./pages/CompraConfirmada.jsx'))
-const appRoutes = [
-  {
-    path: "/",
-    element: Home ,
-  },
-  {
-    path: "/shoppingCart",
-    element: Home ,
-  },
-  {
-    path: "/carrito",
-    element: Carrito ,
-  },
-  {
-    path: "/login",
-    element: Login ,
-  },
-  {
-    path: "/contacto",
-    element: Contacto,
-  },
-  {
-    path: "/confirmado",
-    element: CompraConfirmada ,
-  },
-  {
-    path: "/datocliente",
-    element: DatoCliente ,
-  },
-  {
-    path: "/envio",
-    element: RtaMensaje ,
-  },
- 
-  {
-    path: "/detalle/:id",
-    element: DetailsPro ,
-  },
-  {
-    path:"/productos/cargar",
-    element: CargarProducto,
-  },
-]
-
 
 
 export const ShoppingCart = () => {
   return (
-    <>
-    {/* <Suspense> */}
-
+    <Suspense fallback={<div>Loading...</div>}>
       <Header />
       <NavBar />
-      <Router routes={appRoutes} defaultComponent={'Error404'}/>
-
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shoppingCart" element={<Home />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/confirmado" element={<CompraConfirmada />} />
+        <Route path="/datocliente" element={<DatoCliente />} />
+        <Route path="/envio" element={<RtaMensaje />} />
+        <Route path="/detalle/:id" element={<DetailsPro />} />
+        <Route path="/productos/cargar" element={<CargarProducto />} />
+        <Route path="*" element={<Error404 />} />
+      </Routes>
       <Footer />
-    {/* </Suspense> */}
-    </>
+    </Suspense>
   );
 };

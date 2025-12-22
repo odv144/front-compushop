@@ -11,16 +11,17 @@ import {
   InputRightElement,
   Text,
 } from "@chakra-ui/react";
-import { ErrorMessage, Field, Form, Formik} from "formik";
-import { useContext, useState } from "react";
-import { LoginContext } from "../context/LoginContext";
-import { navigate } from "../Link";
+import { Field, Form, Formik} from "formik";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import useLoginStore from "../stores/loginStore";
 
 
 export const Login = () => {
+  const navigate = useNavigate();
   const [error, setError] = useState("");
 
-  const { login,valido,validarLogin } = useContext(LoginContext);
+  const validarLogin = useLoginStore(state => state.validarLogin);
 
   const [ver, setVer] = useState("password");
   function verClave(event) {
